@@ -32,7 +32,7 @@ async function db(env, path, init = {}) {
   const headers = { apikey: key, 'content-type': 'application/json', prefer: 'return=representation' };
   if (key.startsWith('eyJ')) headers.authorization = 'Bearer ' + key; // older service_role keys
   const r = await fetch(base(env) + '/rest/v1/' + path, { ...init, headers });
-  if (!r.ok) { console.log('database', r.status, await r.text()); throw new Fail(502, 'The database refused the request.'); }
+  if (!r.ok) { console.log('database', r.status, await r.text()); throw new Fail(502, `The database refused the request (error ${r.status}).`); }
   return r.json();
 }
 
@@ -42,7 +42,7 @@ async function razorpay(env, path, body) {
     headers: { authorization: 'Basic ' + btoa(env.RAZORPAY_KEY_ID.trim() + ':' + env.RAZORPAY_KEY_SECRET.trim()), 'content-type': 'application/json' },
     body: body ? JSON.stringify(body) : undefined
   });
-  if (!r.ok) { console.log('razorpay', r.status, await r.text()); throw new Fail(502, 'Razorpay refused the request.'); }
+  if (!r.ok) { console.log('razorpay', r.status, await r.text()); throw new Fail(502, `Razorpay refused the request (error ${r.status}).`); }
   return r.json();
 }
 
@@ -102,6 +102,25 @@ async function verify(request, env) {
   return json({ plan: paid.plan, subject: paid.subject, expires_at: paid.expires_at });
 }
 
+// Asks Razorpay what happened to this buyer's unfinished orders, and unlocks any that were paid.
+async function check(request, env) {
+  const user = await signedIn(request, env);
+  const rows = await db(env, `payments?user_id=eq.${user.id}&status=eq.created&select=*&order=created_at.desc&limit=5`);
+  let unlocked = 0;
+  const seen = [];
+  for (const row of rows) {
+    const list = (await razorpay(env, `orders/${encodeURIComponent(row.order_id)}/payments`)).items || [];
+    let payment = list.find(p => p.status === 'captured') || list.find(p => p.status === 'authorized');
+    seen.push(...list.map(p => p.status));
+    if (!payment || payment.amount !== row.amount) continue;
+    if (payment.status === 'authorized') payment = await razorpay(env, `payments/${encodeURIComponent(payment.id)}/capture`, { amount: row.amount, currency: 'INR' });
+    if (payment.status !== 'captured') continue;
+    await activate(env, row, payment.id);
+    unlocked++;
+  }
+  return json({ orders: rows.length, unlocked, seen });
+}
+
 // Called by Razorpay itself, so a pass still unlocks if the buyer closes the tab.
 async function webhook(request, env) {
   if (!env.RAZORPAY_WEBHOOK_SECRET) throw new Fail(503, 'Webhook is not set up.');
@@ -128,7 +147,7 @@ export default {
         const ready = NEEDED.every(k => env[k]);
         return json({ ...found, ready, mode: !ready ? null : env.RAZORPAY_KEY_ID.trim().startsWith('rzp_live_') ? 'live' : 'test' });
       }
-      const route = { '/api/order': createOrder, '/api/verify': verify, '/api/webhook': webhook }[pathname];
+      const route = { '/api/order': createOrder, '/api/verify': verify, '/api/check': check, '/api/webhook': webhook }[pathname];
       if (!route || request.method !== 'POST') throw new Fail(404, 'Not found');
       if (!NEEDED.every(k => env[k])) throw new Fail(503, 'Payments are not set up.');
       return await route(request, env);
