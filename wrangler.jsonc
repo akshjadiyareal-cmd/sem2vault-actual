@@ -1,0 +1,13 @@
+{
+  // The name must match your Worker's name in Cloudflare.
+  "name": "sem2-vault",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  // Keeps the variables you add in the dashboard when the site redeploys.
+  "keep_vars": true
+}
