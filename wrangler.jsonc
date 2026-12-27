@@ -1,21 +1,19 @@
+
 {
-  // The name must match your Worker's name in Cloudflare.
   "name": "sem2vault-actual",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-17",
+
   "assets": {
     "directory": "./public",
     "binding": "ASSETS",
     "run_worker_first": ["/api/*"]
   },
-  // Keeps the variables you add in the dashboard when the site redeploys.
-  "keep_vars": true
-}
-{
-  // ...
+
+  "keep_vars": true,
+
   "vars": {
-    "rzp_test_UH5NSDAxRzaRnP": "RAZORPAY_KEY_ID",
+    "RAZORPAY_KEY_ID": "rzp_test_UH5NSDAxRzaRnP",
     "SUPABASE_URL": "https://cltpnwdixbnsfylqmcev.supabase.co"
-  },
-  // ...
+  }
 }
