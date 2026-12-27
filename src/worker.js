@@ -1,4 +1,4 @@
-// Server code for Sem II Vault. The website files are in /public.
+// Server code for BenStack. The website files are in /public.
 // Prices live here, on the server, so a visitor cannot change them. Amounts are in paise.
 const PLANS = {
   monthly:  { name: 'Monthly Pass',        amount: 19900,  days: 30 },
