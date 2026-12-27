@@ -899,6 +899,13 @@ async function loadPasses(){if(!sb||!user){passes=[];return}const uid=user.id,r=
 const loadScript=src=>new Promise((ok,no)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=()=>{t.remove();no(new Error('Checkout could not load. Check your connection or content blocker.'))};document.head.appendChild(t)});
 async function api(path,body){const got=await sb.auth.getSession(),token=got.data&&got.data.session&&got.data.session.access_token;
 const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(body)}),d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'The server did not respond.');return d}
+async function checkPay(btn){
+if(PREVIEW||!pay.ready)return tell('Payments are not connected here','There is nothing to check.');
+btn.disabled=true;
+try{const r=await api('/api/check',{});await loadPasses();
+if(r.unlocked)tell('Payment found',passText());
+else tell('No completed payment found',r.orders?'Razorpay was asked about your '+r.orders+' latest unfinished order(s). '+(r.seen.length?'Payment status there: '+esc(r.seen.join(', '))+'.':'It has no payment attempt on any of them.'):'You have no unfinished orders.')}
+catch(e){tell('Could not check',esc(e.message))}btn.disabled=false}
 async function buy(btn){
 if(PREVIEW||!pay.ready)return tell('Payments are not connected here','No money was taken. Everything here is free today.');
 if(!user){location.hash='signin';return}
@@ -917,7 +924,7 @@ function auth(up){
 const feats=[['Structured by semester and subject','Syllabus, resources and topic outlines organised inside one fast file tree.'],['Progress on every device','Ticked topics, saved items and your SGPA and countdown entries follow your account.'],['Single-student protection (planned)','Watermarked viewing with up to two registered devices.']];
 const G='<svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17"><path fill="currentColor" d="M12 11v3h5c-.4 2.1-2.4 3.6-5 3.600a5.6 5.6 0 1 1 3.7-9.8l2.2-2.2A8.7 8.7 0 1 0 12 20.7c5 0 8.7-3.5 8.7-8.7 0-.3 0-.7-.1-1z"/></svg>';
 const box=user?`<h2>You are signed in</h2><p>${esc(who())}${user.email&&user.email!==who()?'<br>'+esc(user.email):''}</p>
-<div class="asoon" id="sync" role="status">${syncState||'Syncing…'}</div><div class="asoon" id="passes">${passText()}</div>
+<div class="asoon" id="sync" role="status">${syncState||'Syncing…'}</div><div class="asoon" id="passes">${passText()}</div><div class="aalt"><button type="button" data-check>Check my payment</button></div>
 <a class="ago" href="#library">Open the library →</a><div class="aalt"><button type="button" data-out>Sign out</button></div>
 <p class="agree">Signing out removes your progress from this browser. It stays in your account.</p>`
 :`<h2>${up?'Create your account':'Sign in'}</h2><p>${up?'One personal account per student.':'Sign in to keep your progress across devices.'}</p>
@@ -928,7 +935,7 @@ app.innerHTML=`<div class="auth"><div class="aleft"><a class="alogo" href="#home
 <div class="aright"><div class="atop"><a href="#home">← Back to home</a><span>${user?'':up?'Already a member? <a href="#signin">Sign in</a>':'New here? <a href="#signup">Create account</a>'}<button type="button" id="atheme" aria-label="Toggle light or dark theme">${$('theme').innerHTML}</button></span></div>
 <div class="abox">${box}</div></div></div>`;
 $('atheme').onclick=()=>$('theme').click();
-app.querySelector('.auth').onclick=e=>{if(e.target.closest('[data-google]'))signIn();else if(e.target.closest('[data-out]'))signOut()}}
+app.querySelector('.auth').onclick=e=>{if(e.target.closest('[data-google]'))signIn();else if(e.target.closest('[data-out]'))signOut();else if(e.target.closest('[data-check]'))checkPay(e.target.closest('[data-check]'))}}
 
 {const fx=$('fx');let x=0,y=0,wait=0;
 const move=e=>{x=e.clientX;y=e.clientY;if(!wait)wait=requestAnimationFrame(()=>{wait=0;fx.style.setProperty('--mx',x+'px');fx.style.setProperty('--my',y+'px');fx.classList.add('on')})};
