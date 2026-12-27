@@ -1,6 +1,6 @@
 {
   // The name must match your Worker's name in Cloudflare.
-  "name": "sem2-vault",
+  "name": "sem2vault-actual",
   "main": "src/worker.js",
   "compatibility_date": "2026-12-17",
   "assets": {
