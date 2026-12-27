@@ -435,7 +435,7 @@ const FOLDER='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke
 const index=()=>{const cr=S.reduce((a,s)=>a+s.cr,0),ltp=[0,1,2].map(n=>S.reduce((a,s)=>a+s.ltp[n],0)).join('-');
 return `<div class="ihead"><div><small>Live Course Index</small><h2>Organized by semester, subject, and exam cycle</h2></div><p>${S.length} subjects · ${cr} credits · ${ltp} L-T-P</p></div>
 <div class="itable"><div class="irow ihdr" aria-hidden="true"><span>Subject</span><span>Coverage</span><span>Credits</span><span>Open</span></div>${S.map((s,i)=>`<a class="irow" href="#${s.id}"><span class="isub"><span class="ino">${String(i+1).padStart(2,'0')}</span>${FOLDER}<span><b>${s.name}</b><em>${s.code}</em></span></span><span class="icov">${s.cat} · ${s.ltp.join('-')}<small>Semester II · 2026-27</small></span><span class="icr">${s.cr} credits<small>L-T-P ${s.ltp.join('-')}</small></span><span class="iopen" aria-hidden="true">↗</span></a>`).join('')}</div>`};
-const FAQ=[['How many devices can I use with one account?','There is no device limit today. Signing in with Google is optional and keeps your progress in step across devices. The planned passes allow up to 2 registered devices.'],['Can I download or print the PDFs?','No PDFs are uploaded yet. The notes and past paper folders are intentionally empty.'],['What happens if someone shares their login or screenshots pages?','Sign-in is optional today. Watermarking and single-session protection are planned features and are not active.'],['Which courses and exams are covered?','The six Semester II courses in the course table, 25 credits in total. Module outlines, labs and books are a typical outline, so compare them with your official course handout.'],['How do payments, renewals and cancellations work?','Payments are not connected, so nothing is charged, renewed or cancelled. Everything here is free today.'],['Where is my progress saved?','In this browser. If you sign in, it is also saved to your account so it follows you to other devices.']];
+const FAQ=[['How many devices can I use with one account?','There is no device limit today. Signing in with Google is optional and keeps your progress in step across devices. The planned passes allow up to 2 registered devices.'],['Can I download or print the PDFs?','No PDFs are uploaded yet. The notes and past paper folders are intentionally empty.'],['What happens if someone shares their login or screenshots pages?','Sign-in is optional today. Watermarking and single-session protection are planned features and are not active.'],['Which courses and exams are covered?','The six Semester II courses in the course table, 25 credits in total. Module outlines, labs and books are a typical outline, so compare them with your official course handout.'],['How do payments, renewals and cancellations work?','Passes are one-time payments processed by Razorpay. Nothing renews automatically. The study material on the site is free today.'],['Where is my progress saved?','In this browser. If you sign in, it is also saved to your account so it follows you to other devices.']];
 const faqHTML=()=>`<section class="faq2"><div><h2>Frequently asked questions</h2><p>Everything you need to know about devices, access, planned passes and Semester II course coverage.</p></div><div>${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>`;
 const QS=[
 ['∫ sin(x) dx from 0 to π','[−cos x]₀^π = 2','EMAT102L warm-up'],
@@ -693,19 +693,22 @@ const PLANS=[
 {id:'yearly',name:'Yearly Pass',price:'₹1,299',per:'/ year',sum:'Two full semesters completely ad-free across every B.Tech course folder, PYQ bank, and Exam Toolkit.',cta:'Choose Yearly',list:['Uninterrupted ad-free study for 12 months','Save 45% over monthly billing','Odd and Even semester PYQ &amp; syllabus coverage','All Pro tools + up to 2 registered devices','Instant Razorpay payment receipts']},
 {id:'single',name:'Single Subject Pass',price:'₹299',per:'one-time · 180 days',sum:'One-time ad-free pass for 1 chosen subject (e.g., Calculus) valid for 180 days with instant PDF opens and no recurring billing.',cta:'Choose Single Subject',list:['100% Ad-free reading in your selected subject','All PYQs, books, syllabus &amp; topic banks','180-day validity with no auto-renewal','Up to 2 registered devices']}];
 const SUMS={monthly:'Would unlock every published semester, subject, PYQ and study sheet for 30 days.',semester:'Would unlock every published semester, subject, PYQ and study sheet for 6 months.',yearly:'Would unlock every published semester, subject, PYQ and study sheet for 12 months.',single:'Would unlock one chosen subject for 180 days.'};
-let picked='monthly';
+let picked='monthly',subPick='java',passes=[],paying=false,pay={ready:false,mode:null};
+const noteText=()=>pay.mode==='test'?'<b>Test mode.</b> No real money is taken. Passes do not unlock anything yet, and no PYQs are uploaded.':pay.ready?'<b>Check before you buy.</b> Past papers are not uploaded yet.':'<b>Planned pricing, not on sale yet.</b> Everything on this site is free today, and no PYQs are uploaded.';
+const payText=()=>pay.ready?'Payments are processed by Razorpay. One-time payment, no auto-renewal.':'Payments are not connected here, so nothing can be charged.';
+const subSelect=()=>picked==='single'?`<p><label for="psub">Subject</label> <select id="psub">${S.map(x=>`<option value="${x.id}"${x.id===subPick?' selected':''}>${x.name}</option>`).join('')}</select></p>`:'';
 const planCards=()=>PLANS.map(p=>{const on=p.id===picked;return `<article class="${on?'top':''}"><div class="pname"><h3>${p.name}</h3>${p.badge?`<small>${p.badge}</small>`:''}</div><div class="price"><b>${p.price}</b><span>${p.per}</span></div><p>${p.sum}</p><ul>${p.list.map(x=>`<li><i aria-hidden="true">✓</i><span>${x}</span></li>`).join('')}</ul><button type="button" data-pick="${p.id}" aria-pressed="${on}">${on?'Selected · '+p.name.replace(' Pass',''):p.cta}</button></article>`}).join('');
-const sumLeft=()=>{const p=PLANS.find(x=>x.id===picked);return `<small>Checkout summary</small><h3>${p.name}</h3><p>${SUMS[p.id]}</p>`};
+const sumLeft=()=>{const p=PLANS.find(x=>x.id===picked);return `<small>Checkout summary</small><h3>${p.name}</h3><p>${SUMS[p.id]}</p>${subSelect()}`};
 const sumRight=()=>{const p=PLANS.find(x=>x.id===picked);return `<div class="line"><span>${p.name} (${p.per})</span><span>${p.price}</span></div><div class="total"><span>Total due today</span><b>${p.price}</b></div>`};
 const codeBox=(id,label,ph,icon)=>`<form class="code" novalidate><label for="${id}">${label}</label><div><span>${svg(icon)}<input id="${id}" placeholder="${ph}" autocomplete="off"></span><button type="submit">Apply</button></div><output aria-live="polite"></output></form>`;
 const pricingHTML=()=>`<section class="pricing" id="pricesec">
-<h2>Simple student pricing</h2><p class="plead">Go 100% ad-free across the entire Library and unlock every solved PYQ. Payment by UPI, card or netbanking is planned, with recurring passes you can cancel anytime.</p>
-<p class="pnote"><b>Planned pricing, not on sale yet.</b> Everything on this site is free today, and no PYQs are uploaded.</p>
+<h2>Simple student pricing</h2><p class="plead">Go 100% ad-free across the entire Library and unlock every solved PYQ. Pay once by UPI, card or netbanking. Nothing renews automatically.</p>
+<p class="pnote" id="pnote">${noteText()}</p>
 <div class="plans" id="plans">${planCards()}</div>
 <div class="checkout"><div class="cl"><div id="sumL">${sumLeft()}</div>${codeBox('coupon','Have a coupon code?','Enter code (e.g. STUDY20)','M3 3h8l10 10-8 8L3 11zM7.5 7.5h.01')}${codeBox('refer','Referred by a friend?',"Enter friend's referral code",'M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7C9 1 4 6 12 7c8-1 3-6 0 0')}</div>
-<div class="cr"><div id="sumR">${sumRight()}</div><div class="pay"><button type="button" data-pay>${user?'Continue →':'Sign in to continue →'}</button><p>${svg('M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z')}Payments are not connected yet, so nothing can be charged.</p></div></div></div>
+<div class="cr"><div id="sumR">${sumRight()}</div><div class="pay"><button type="button" data-pay>${user?'Continue →':'Sign in to continue →'}</button><p>${svg('M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z')}<span id="paymsg">${payText()}</span></p></div></div></div>
 <p class="fine">Prices shown in INR. Read our <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy</a> pages.</p></section>`;
-app.addEventListener('click',e=>{const b=e.target.closest('[data-pick],[data-pay]');if(!b)return;if('pay' in b.dataset){if(user)tell('Payments are not open yet','No money was taken. Everything here is free today.');else location.hash='signin';return}picked=b.dataset.pick;$('plans').innerHTML=planCards();$('sumL').innerHTML=sumLeft();$('sumR').innerHTML=sumRight();$('plans').querySelector(`[data-pick="${picked}"]`).focus({preventScroll:true})});
+app.addEventListener('click',e=>{const b=e.target.closest('[data-pick],[data-pay]');if(!b)return;if('pay' in b.dataset){buy(b);return}picked=b.dataset.pick;$('plans').innerHTML=planCards();$('sumL').innerHTML=sumLeft();$('sumR').innerHTML=sumRight();$('plans').querySelector(`[data-pick="${picked}"]`).focus({preventScroll:true})});
 app.addEventListener('submit',e=>{const f=e.target.closest('.code');if(!f)return;e.preventDefault();f.querySelector('output').textContent=f.querySelector('input').value.trim()?'Codes cannot be used yet because passes are not on sale.':'Enter a code first.'});
 document.body.insertAdjacentHTML('beforeend','<dialog id="plan" aria-labelledby="ptitle"><h3 id="ptitle"></h3><p id="pbody"></p><form method="dialog"><button>Close</button></form></dialog>');
 function choosePlan(id){const p=PLANS.find(x=>x.id===id);if(!p)return;$('plan').dataset.planId=id;$('ptitle').textContent=`${p.name} · ${p.price}`;$('pbody').textContent='This plan is not on sale yet, so nothing has been charged. Everything on the site is currently free to use.';$('plan').showModal()}
@@ -867,10 +870,10 @@ if(!user||user.id!==uid)return;store.base=JSON.parse(JSON.stringify(merged));per
 catch(e){setSync('Could not sync just now. Your progress is still saved in this browser.');console.warn('sync',e&&e.message||e)}});return syncQueue}
 function cloudLater(){if(!user)return;clearTimeout(syncTimer);syncTimer=setTimeout(cloudSync,900)}
 const who=()=>{const m=(user&&user.user_metadata)||{};return m.full_name||m.name||(user&&user.email)||'Account'};
-function paintAccount(){document.body.classList.toggle('signed',!!user);const b=$('cta');b.textContent=user?who().split(/[\s@]/)[0].slice(0,14):'Sign in';b.title=user?'Your account':''}
+function paintAccount(){document.body.classList.toggle('signed',!!user);const b=$('cta');b.textContent=user?who().split(/[\s@]/)[0].slice(0,14):'Sign in';b.title=user?'Your account':'';const pb=document.querySelector('[data-pay]');if(pb)pb.textContent=user?'Continue →':'Sign in to continue →'}
 function setUser(u){const before=user&&user.id;user=u||null;if((user&&user.id)===before)return paintAccount();
 if(user&&store.uid&&store.uid!==user.id){wipeProgress();persist();redraw()}
-paintAccount();const h=location.hash.slice(1);if(h==='signin'||h==='signup')route();if(user)cloudSync()}
+paintAccount();const h=location.hash.slice(1);if(h==='signin'||h==='signup')route();if(!user)passes=[];if(user){cloudSync();loadPasses()}}
 function signIn(){
 if(PREVIEW)return tell('Sign-in works on the hosted site','This preview cannot open Google sign-in. Upload the site to your own address and try it there. Nothing was sent.');
 if(!sb)return tell(sbFail?'Sign-in could not load':'Still loading',sbFail?'Check your connection or content blocker, then reload the page. The rest of the site works without signing in.':'Sign-in is still loading. Try again in a moment.');
@@ -878,7 +881,7 @@ sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+l
 async function signOut(){if(!sb||!user)return;clearTimeout(syncTimer);await cloudSync();
 if(!same(canon(snap(store)),canon(store.base||{}))&&!confirm('Your latest progress has not synced. Sign out and remove it from this browser?'))return;
 const r=await sb.auth.signOut({scope:'local'});if(r.error)return tell('Could not sign out',esc(r.error.message));
-wipeProgress();persist();user=null;syncState='';paintAccount();redraw()}
+wipeProgress();persist();user=null;passes=[];syncState='';paintAccount();redraw()}
 function initAuth(){
 const q=new URLSearchParams(location.search),err=q.get('error_description')||q.get('error'),back=q.has('code')||!!err;
 sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true}});
@@ -889,12 +892,32 @@ if(!PREVIEW){const tag=document.createElement('script');tag.src='https://cdn.jsd
 addEventListener('storage',e=>{if(e.key!=='sem2')return;try{store=JSON.parse(e.newValue||'{}')}catch(x){return}store.done=store.done||{};store.saved=store.saved||{};calc.hist=Array.isArray(store.hist)?store.hist:[];paint()});
 addEventListener('visibilitychange',()=>{if(!document.hidden&&user)cloudSync()});
 
+/* passes and checkout */
+const planName=id=>(PLANS.find(p=>p.id===id)||{name:id}).name;
+const passText=()=>passes.length?passes.map(p=>`<b>${planName(p.plan)}</b>${p.subject?' · '+esc((S.find(x=>x.id===p.subject)||{name:p.subject}).name):''} · active until ${new Date(p.expires_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}`).join('<br>'):'No active pass.';
+async function loadPasses(){if(!sb||!user){passes=[];return}const uid=user.id,r=await sb.from('payments').select('plan,subject,expires_at').eq('status','paid').gt('expires_at',new Date().toISOString()).order('expires_at',{ascending:false});if(!user||user.id!==uid||r.error)return;passes=r.data||[];const el=$('passes');if(el)el.innerHTML=passText()}
+const loadScript=src=>new Promise((ok,no)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=()=>{t.remove();no(new Error('Checkout could not load. Check your connection or content blocker.'))};document.head.appendChild(t)});
+async function api(path,body){const got=await sb.auth.getSession(),token=got.data&&got.data.session&&got.data.session.access_token;
+const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(body)}),d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'The server did not respond.');return d}
+async function buy(btn){
+if(PREVIEW||!pay.ready)return tell('Payments are not connected here','No money was taken. Everything here is free today.');
+if(!user){location.hash='signin';return}
+if(paying)return;paying=true;btn.disabled=true;const done=()=>{paying=false;btn.disabled=false};
+try{if(!window.Razorpay)await loadScript('https://checkout.razorpay.com/v1/checkout.js');
+const plan=picked,o=await api('/api/order',{plan,subject:plan==='single'?subPick:undefined});
+const box=new window.Razorpay({key:o.key,order_id:o.order_id,amount:o.amount,currency:'INR',name:'Sem II Vault',description:o.name,prefill:{name:who(),email:user.email||''},
+handler:async res=>{try{await api('/api/verify',res);await loadPasses();tell('Payment received',passText())}catch(e){tell('Payment not confirmed yet',esc(e.message)+' If money left your account, do not pay again. Check your account page in a few minutes or contact us.')}done()},
+modal:{ondismiss:done}});
+box.open()}catch(e){tell('Could not start checkout',esc(e.message));done()}}
+if(!PREVIEW)fetch('/api/status').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;pay=d;if($('pnote')){$('pnote').innerHTML=noteText();$('paymsg').textContent=payText()}}).catch(()=>{});
+app.addEventListener('change',e=>{if(e.target.id==='psub')subPick=e.target.value});
+
 const KEY='M14 10a4 4 0 1 0-3 3.9L9 16H7v2H5v3H3v-3l6.1-6.1A4 4 0 0 0 14 10zM11 9h.01';
 function auth(up){
 const feats=[['Structured by semester and subject','Syllabus, resources and topic outlines organised inside one fast file tree.'],['Progress on every device','Ticked topics, saved items and your SGPA and countdown entries follow your account.'],['Single-student protection (planned)','Watermarked viewing with up to two registered devices.']];
 const G='<svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17"><path fill="currentColor" d="M12 11v3h5c-.4 2.1-2.4 3.6-5 3.600a5.6 5.6 0 1 1 3.7-9.8l2.2-2.2A8.7 8.7 0 1 0 12 20.7c5 0 8.7-3.5 8.7-8.7 0-.3 0-.7-.1-1z"/></svg>';
 const box=user?`<h2>You are signed in</h2><p>${esc(who())}${user.email&&user.email!==who()?'<br>'+esc(user.email):''}</p>
-<div class="asoon" id="sync" role="status">${syncState||'Syncing…'}</div>
+<div class="asoon" id="sync" role="status">${syncState||'Syncing…'}</div><div class="asoon" id="passes">${passText()}</div>
 <a class="ago" href="#library">Open the library →</a><div class="aalt"><button type="button" data-out>Sign out</button></div>
 <p class="agree">Signing out removes your progress from this browser. It stays in your account.</p>`
 :`<h2>${up?'Create your account':'Sign in'}</h2><p>${up?'One personal account per student.':'Sign in to keep your progress across devices.'}</p>
@@ -946,7 +969,7 @@ else if(h==='guides')app.innerHTML=`<section><h2>Study guides</h2>${guideCards()
 else if(h==='about')app.innerHTML=page('About','<p>Sem II Vault is an independent, student-run study site that keeps one semester\'s syllabus, resources and tools in one place.</p>');
 else if(h==='contact')contact();
 else if(h==='signin'||h==='signup')auth(h==='signup');
-else if(h==='refunds')app.innerHTML=page('Refunds & Cancellation','<p>Nothing is sold on this site yet and no payments are taken, so there is nothing to refund or cancel. A refund policy must be published here before any pass goes on sale.</p>');
+else if(h==='refunds')app.innerHTML=page('Refunds & Cancellation','<p>Passes are one-time payments with no auto-renewal, so there is nothing to cancel. Refund terms will be published here before real payments are switched on.</p>');
 else if(h==='privacy'||h==='terms')location.replace(h+'.html');
 else{ui.play=!calm();app.innerHTML=home();demo();walk()}
 paint();stamp();
