@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;600&display=swap">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sem II Vault</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAgMTIwIj48cmVjdCB3aWR0aD0iMTIwIiBoZWlnaHQ9IjEyMCIgcng9IjI2IiBmaWxsPSIjMDAwIi8+PGcgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZS1saW5lam9pbj0icm91bmQiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgZmlsbD0ibm9uZSI+PHBhdGggZD0iTTYwIDI0IDk2IDQzIDYwIDYyIDI0IDQzeiIgZmlsbD0iI2ZmZiIvPjxwYXRoIGQ9Ik0yNCA2MSA2MCA4MCA5NiA2MSIvPjxwYXRoIGQ9Ik0yNCA3OSA2MCA5OCA5NiA3OSIvPjwvZz48L3N2Zz4="><title>BenStack</title>
 <meta name="claude:search" content="Independent study site for a second-semester computer science course list. Browse subject folders, read topic outlines and study guides, and use calculators, planners and a focus timer. Dark, minimal library layout; the notes folders are empty for now.">
 <style>
 :root{--bg:#000;--card:#0d0d0f;--line:#232327;--tx:#f4f4f5;--mut:#9b9ba4;--ac:#fafafa;--on:#09090b;--ok:#3ecf8e;--bad:#ff6b6b}
@@ -359,7 +359,7 @@ details[open]>:not(summary){animation:rise .26s ease-out}
 <style>#sbar{position:fixed;top:0;left:0;width:100%;height:3px;background:var(--ac);transform-origin:0 50%;transform:scaleX(0);z-index:20;pointer-events:none}</style>
 <div id="sbar" aria-hidden="true"></div>
 <div id="fx" aria-hidden="true"><i></i></div>
-<header><div class="w"><a class="logo" href="#home">Sem <b>II</b> Vault</a><nav id="nav"></nav><button id="theme" aria-label="Toggle light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><button type="button" id="cta">Sign in</button></div></header>
+<header><div class="w"><a class="logo" href="#home">Ben<b>Stack</b></a><nav id="nav"></nav><button id="theme" aria-label="Toggle light or dark theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg></button><button type="button" id="cta">Sign in</button></div></header>
 <div class="note ticker" id="lnote"></div><button type="button" id="tchip" hidden>📣 Updates ⌄</button>
 <main class="w" id="app"></main>
 <style>
@@ -378,7 +378,7 @@ details{border-bottom:1px solid var(--line);padding:14px 0}summary{cursor:pointe
 textarea,.full{width:100%}
 dialog{margin:10vh auto;width:min(560px,92vw);background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:14px;padding:14px}dialog::backdrop{background:#0009}
 </style>
-<footer><div class="w"><p><a href="#library">Library</a><a href="#subjects">Subject hubs</a><a href="#guides">Guides</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#contact">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></p><p>An independent student project. Not affiliated with or endorsed by any university. Check your official course handout before relying on anything here.</p></div></footer>
+<footer><div class="w"><p><a href="#library">Library</a><a href="#subjects">Subject hubs</a><a href="#guides">Guides</a><a href="#tools">Tools</a><a href="#about">About</a><a href="#contact">Contact</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></p><p>An independent student project. Built for Bennett students. Not affiliated with or endorsed by Bennett University. Check your official course handout before relying on anything here.</p></div></footer>
 <dialog id="search"><input id="q" class="full" placeholder="Search topics, resources, guides, tools" aria-label="Search"><div id="hits"></div></dialog>
 <script>
 const S=[
@@ -468,7 +468,7 @@ s:()=>win('<span>OOP with Java</span><em class="mut">Example</em>',[['Java basic
 {n:'Tools',h:'Plan grades and attendance',d:'Work out your SGPA, see how many classes you can miss, and time your study sessions.',b:'Open tools',go:'#tools',
 s:()=>win('<span>Attendance tracker</span><em class="mut">Example</em>',wr(.1,'Classes held','This subject','40')+wr(.25,'Classes attended','So far','32')+wr(.45,'80.0% attendance','Target 75%','OK','.6-1')+wr(.65,'You can miss 2 more classes','Then you are at the line','Result'))},
 {n:'Access',h:'Pick a plan and start',d:'Sign in with Google, choose a pass, then open the library, study tools and guides.',b:'See plans',go:'#pricing',
-s:()=>win('<span>Sem II Vault</span><em class="mut">With a pass</em>',wr(.12,'Sign in','With your Google account','✓')+wr(.3,'Choose a pass','One-time payment','✓')+wr(.48,'Any screen','Laptop or phone','✓'))}];
+s:()=>win('<span>BenStack</span><em class="mut">With a pass</em>',wr(.12,'Sign in','With your Google account','✓')+wr(.3,'Choose a pass','One-time payment','✓')+wr(.48,'Any screen','Laptop or phone','✓'))}];
 const DUR=32000/CH.length,calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function walk(){$('walk').innerHTML=`<div class="player" id="player"><div class="scene" id="scene" aria-hidden="true"></div><div class="cap" id="cap"></div><div class="deck"><div class="segs">${CH.map((c,i)=>`<button data-step="${i}" aria-label="${c.n}"><i><s></s></i><span>${c.n}</span></button>`).join('')}</div><div class="ctl"><button data-h="play" id="play"></button><button data-h="wprev" aria-label="Previous chapter">‹</button><button data-h="wnext" aria-label="Next chapter">›</button><span id="count"></span></div></div></div>`;chapter(ui.step,calm())}
 function chapter(i,full){ui.step=(i+CH.length)%CH.length;ui.p=full?1:0;const c=CH[ui.step];
@@ -490,9 +490,9 @@ if(ui.play&&$('player')){const r=$('player').getBoundingClientRect();if(r.top<in
 requestAnimationFrame(loop)}
 requestAnimationFrame(loop);
 function note(){const n=NOTES[ui.note];$('note').hidden=ui.closed;$('note').innerHTML=`<span>${n[0]}</span><a href="#${n[1]}">${n[2]} →</a><span style="white-space:nowrap"><button data-h="note" aria-label="Next announcement">${ui.note+1}/2 ›</button><button data-h="close" aria-label="Dismiss">×</button></span>`}
-const home=()=>`<section class="hero"><div class="kick">B.Tech CSE · Semester II · Study Vault</div><h1>Own every exam.<br><span>All in one place.</span></h1><p class="mut">Module outlines, free resources, split-screen revision and semester study tools, in one vault.</p><div class="row"><a class="btn p" href="#library">Explore vault →</a><button class="btn" data-h="watch">▶ Watch walkthrough</button><a class="ghost" href="#guides">Study guides</a></div></section>
+const home=()=>`<section class="hero"><div class="kick">B.Tech CSE · Semester II · BenStack</div><h1>Own every exam.<br><span>All in one place.</span></h1><p class="mut">Module outlines, free resources, split-screen revision and semester study tools, in one stack.</p><div class="row"><a class="btn p" href="#library">Explore library →</a><button class="btn" data-h="watch">▶ Watch walkthrough</button><a class="ghost" href="#guides">Study guides</a></div></section>
 <div class="demo" id="demo"></div>
-<section class="walk" id="walksec"><p class="mut">Interactive guide · 32s walkthrough</p><h2>How to use Sem II Vault</h2><p class="mut">Watch the tour from opening your first folder to planning your grades, or click any chapter to jump in.</p><div id="walk"></div></section>
+<section class="walk" id="walksec"><p class="mut">Interactive guide · 32s walkthrough</p><h2>How to use BenStack</h2><p class="mut">Watch the tour from opening your first folder to planning your grades, or click any chapter to jump in.</p><div id="walk"></div></section>
 ${kitHTML()}
 <section class="cindex">${index()}</section>
 ${howHTML()}
@@ -627,10 +627,10 @@ const num=(n,tag)=>`<div class="hnum"><span>${n}.</span><em class="soon">${tag}<
 const howHTML=()=>`<section class="how">
 <div class="howhead"><div><h2>How it works</h2><p>Organized around Bennett University course structures, with interactive account protection that keeps subscription pricing affordable for individual students.</p></div><span class="hpill">One-time passes</span></div>
 <div class="hgrid">
-<article class="wide">${num('01','Sample files')}<h3>Navigate subjects like a local vault</h3><p>Expand University, Semester, Subject, PYQ, and Topic Wise folders in one collapsible sidebar. Narrow down Mid Term papers or syllabi without leaving the page.</p>
+<article class="wide">${num('01','Sample files')}<h3>Navigate subjects like local folders</h3><p>Expand University, Semester, Subject, PYQ, and Topic Wise folders in one collapsible sidebar. Narrow down Mid Term papers or syllabi without leaving the page.</p>
 <div class="hbox push"><div class="hbar"><b>▱ B.Tech / Semester 1</b><span class="seg">${['All','PYQ','Syllabus','Topic wise'].map(f=>`<button type="button" data-hf="${f}" aria-pressed="${hw.f===f}">${f}</button>`).join('')}</span></div><ul id="hrows">${rowsHTML()}</ul></div></article>
 <article class="narrow">${num('02','Planned · not on sale')}<h3>Pick a plan for your semester</h3><p>Choose Monthly, Semester, Yearly, or a one-time Single Subject Pass via Razorpay. Access activates automatically the moment payment verifies.</p>
-<ol class="hsteps push">${[['Choose semester or subject pass','Apply valid student coupon codes at checkout'],['Pay via UPI, card, or netbanking','Signature-verified Razorpay checkout &amp; webhook sync'],['Immediate vault access','Updated PYQs &amp; syllabi appear every exam cycle']].map((s,i)=>`<li><span>${i+1}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></li>`).join('')}</ol></article>
+<ol class="hsteps push">${[['Choose semester or subject pass','Apply valid student coupon codes at checkout'],['Pay via UPI, card, or netbanking','Signature-verified Razorpay checkout &amp; webhook sync'],['Immediate library access','Updated PYQs &amp; syllabi appear every exam cycle']].map((s,i)=>`<li><span>${i+1}</span><div><b>${s[0]}</b><small>${s[1]}</small></div></li>`).join('')}</ol></article>
 <article class="narrow">${num('03','Demo · planned feature')}<h3>One account, one student</h3><p>Register up to two personal devices. Signing in on the second device immediately ends the earlier session, keeping subscriptions fair.</p>
 <div class="hbox push"><div class="devs" id="devs" aria-live="polite">${devHTML()}</div><button type="button" class="simulate" data-dev>⇆ Simulate 2nd device sign-in</button></div></article>
 <article class="wide">${num('04','Preview only')}<h3>Server-watermarked reading, zero raw downloads</h3><p>Source PDFs stay in private server storage and convert page-by-page into watermarked images before reaching your screen. Type a roll number below to preview your personal stamp.</p>
@@ -676,11 +676,11 @@ else if(n.topic){title=n.name;points=n.text.split('; ')}
 else if(n.url){title=n.name;points=[`${n.type} for ${s.name}.`,`<a href="${n.url}" target="_blank" rel="noopener">Open resource ↗</a>`];cap='External resource · belongs to its author'}
 else{title=n.name;points=files(n.id)?n.kids.filter(k=>files(k)).map(k=>`${NODES[k].name} · ${files(k)} file${files(k)>1?'s':''}`):['Nothing has been uploaded here yet.']}
 return `<nav aria-label="Path">${path(n.id).map(p=>`<span>${esc(p.name)}</span>`).join('<i>/</i>')}</nav><h3>${esc(n.name)}</h3><p class="xmeta">${meta.join(' · ')}</p>
-<div class="xcard"><header><b>${esc(title)}</b><small>2026-27</small></header><ol>${points.map((p,i)=>`<li><small>${String(i+1).padStart(2,'0')}.</small><span>${p}</span></li>`).join('')}</ol><p class="xcap">${cap}</p><div class="tiles" aria-hidden="true">${'<span>SAMPLE PREVIEW · SEM II VAULT</span>'.repeat(18)}</div></div>`}
+<div class="xcard"><header><b>${esc(title)}</b><small>2026-27</small></header><ol>${points.map((p,i)=>`<li><small>${String(i+1).padStart(2,'0')}.</small><span>${p}</span></li>`).join('')}</ol><p class="xcap">${cap}</p><div class="tiles" aria-hidden="true">${'<span>SAMPLE PREVIEW · BENSTACK</span>'.repeat(18)}</div></div>`}
 const exploreHTML=()=>`<section class="explore" id="explore">
-<div class="xhead"><div><h2>Explore the live vault structure</h2><p>Built like an Obsidian file explorer backed by a single dynamic database tree. Click any resource on the left to inspect its metadata or watermarked preview.</p></div><span class="seg">${['All','Free preview','End Term','Topic wise'].map(f=>`<button type="button" data-xf="${f}" aria-pressed="${xp.f===f}">${f}</button>`).join('')}</span></div>
-<div class="xframe"><div class="xleft"><label class="xsearch">⌕<input id="xq" placeholder="Search topics, PYQs, subjects..." value="${esc(xp.q)}" autocomplete="off" aria-label="Search the vault"><kbd>/</kbd></label><div class="xtree" id="xtree">${treeHTML()}</div></div>
-<div class="xright"><div class="xview" id="xview">${previewHTML()}</div><footer><span>All ${files('root')} published vault entries indexed</span><a href="#library" data-xlib>Open full library</a></footer></div></div></section>`;
+<div class="xhead"><div><h2>Explore the live library structure</h2><p>Built like an Obsidian file explorer backed by a single dynamic database tree. Click any resource on the left to inspect its metadata or watermarked preview.</p></div><span class="seg">${['All','Free preview','End Term','Topic wise'].map(f=>`<button type="button" data-xf="${f}" aria-pressed="${xp.f===f}">${f}</button>`).join('')}</span></div>
+<div class="xframe"><div class="xleft"><label class="xsearch">⌕<input id="xq" placeholder="Search topics, PYQs, subjects..." value="${esc(xp.q)}" autocomplete="off" aria-label="Search the library"><kbd>/</kbd></label><div class="xtree" id="xtree">${treeHTML()}</div></div>
+<div class="xright"><div class="xview" id="xview">${previewHTML()}</div><footer><span>All ${files('root')} published library entries indexed</span><a href="#library" data-xlib>Open full library</a></footer></div></div></section>`;
 const drawTree=()=>{const t=$('xtree'),y=t.scrollTop;t.innerHTML=treeHTML();t.scrollTop=y};
 app.addEventListener('click',e=>{const r=e.target.closest('[data-x]'),f=e.target.closest('[data-xf]');
 if(r){const id=r.dataset.x,n=NODES[id];if(!n.file&&!xp.q&&xp.f==='All'){if(xp.sel===id||!xp.open.has(id))xp.open.has(id)?xp.open.delete(id):xp.open.add(id)}xp.sel=id;drawTree();$('xview').innerHTML=previewHTML();$('xtree').querySelector(`[data-x="${id}"]`).focus({preventScroll:true})}
@@ -781,9 +781,9 @@ function library(){const mine=S.map(x=>x.id).filter(allowed);
 if(NODES[lib.sel].s&&!allowed(NODES[lib.sel].s.id))lib.sel='root';
 if(mine.length&&!allowed(NODES[lib.file].s.id))lib.file=mine[0]+'/syl/0';
 app.innerHTML=`<div class="lib2">
-<div class="lhead"><h2>Resource Library</h2><small>BENNETT UNIVERSITY STUDY VAULT</small><span class="row"><button type="button" data-search>⌕ Quick search <kbd>⌘K</kbd></button><button type="button" class="solid" data-plan="monthly">✦ Go Ad-Free</button><button type="button" data-signin>Sign in to unlock</button></span></div>
+<div class="lhead"><h2>Resource Library</h2><small>SEMESTER II STUDY LIBRARY</small><span class="row"><button type="button" data-search>⌕ Quick search <kbd>⌘K</kbd></button><button type="button" class="solid" data-plan="monthly">✦ Go Ad-Free</button><button type="button" data-signin>Sign in to unlock</button></span></div>
 ${promo()}
-<div class="work" id="lib"><aside class="side"><label class="xsearch">⌕<input id="lq" placeholder="Search vault..." aria-label="Search vault" autocomplete="off" value="${esc(lib.q)}"></label>
+<div class="work" id="lib"><aside class="side"><label class="xsearch">⌕<input id="lq" placeholder="Search library..." aria-label="Search library" autocomplete="off" value="${esc(lib.q)}"></label>
 <div class="chips">${LF.map(f=>`<button type="button" data-lf="${f}">${f}</button>`).join('')}</div>
 <div class="prog"><span id="lprog"></span><span><button type="button" data-lall="1">Expand</button> · <button type="button" data-lall="0">Collapse</button></span></div><div class="bar"><i id="lbar"></i></div>
 <div class="ltree" id="ltree"></div>
@@ -860,7 +860,7 @@ const byBar=()=>{location.hash=hash;tell('Link ready','The page address now poin
 if(framed||!navigator.clipboard)byBar();else navigator.clipboard.writeText(location.href.split('#')[0]+'#'+hash).then(()=>tell('Link copied','Paste it to share this page.'),byBar)}
 
 // Put your support address between the quotes; the whole Contact page updates from it.
-const CONTACT_EMAIL='';
+const CONTACT_EMAIL='benstackcontact@gmail.com';
 const TOPICS=['Missing notes or question paper','Correction to course content','Copyright concern','Privacy or advertising','Billing (planned passes)','Account or sign-in'];
 const MAIL='M3 5h18v14H3zM3 6l9 7 9-7';
 function contact(){const e=CONTACT_EMAIL;
@@ -872,11 +872,11 @@ app.innerHTML=`<div class="contact"><h1>Contact &amp; Support</h1><p class="clea
 <div class="cfoot"><p>${e?`Opens your email app addressed to ${esc(e)}.`:'Opens a draft in your email app. Add the recipient yourself, as no support address is set yet.'}</p><button type="submit">${svg('M21 3L3 10l7 3 3 8zM10 13l11-10')}Open email draft</button></div>
 <output id="cstat" aria-live="polite"></output></form>
 <div class="cside"><div class="ccard"><h2>Direct Email</h2>${e?`<a class="addr" href="mailto:${esc(e)}">${esc(e)}</a>`:'<p class="addr">Not added yet</p>'}<p>${svg('M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 7v5l3 2')}<span>This is a student project, so no response time is promised.</span></p><p>${svg('M12 21s7-6 7-12a7 7 0 1 0-14 0c0 6 7 12 7 12zM12 7a2 2 0 1 0 0 4 2 2 0 0 0 0-4z')}<span>Made for Semester II B.Tech CSE students.</span></p></div>
-<div class="ccard"><h2>${svg('M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4')}Transparency &amp; Policies</h2><p>Sem II Vault is an independent student educational site and is not officially affiliated with any university. Copyright and privacy requests should come first.</p><nav><a href="#about">About Us</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="#refunds">Refund &amp; Cancellation Policy</a></nav></div></div></div></div>`;
+<div class="ccard"><h2>${svg('M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM9 12l2 2 4-4')}Transparency &amp; Policies</h2><p>BenStack is an independent student educational site and is not officially affiliated with any university. Copyright and privacy requests should come first.</p><nav><a href="#about">About Us</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="#refunds">Refund &amp; Cancellation Policy</a></nav></div></div></div></div>`;
 $('cmail').onclick=()=>{const done=()=>tell('Email copied',e);(navigator.clipboard?navigator.clipboard.writeText(e):Promise.reject()).then(done,()=>tell('Copy this address',e))};
 $('cform').onsubmit=ev=>{ev.preventDefault();const f=ev.target.elements,body=`${f.msg.value}\n\nName: ${f.who.value}\nEmail: ${f.from.value}`;
-const a=document.createElement('a');a.href=`mailto:${e}?subject=${encodeURIComponent('Sem II Vault: '+f.topic.value)}&body=${encodeURIComponent(body)}`;a.target='_blank';a.rel='noopener';a.click();
-const s=$('cstat');s.innerHTML='If no email app opened, <button type="button">copy your message</button>';const b=s.querySelector('button');b.onclick=()=>{const t=`Subject: Sem II Vault: ${f.topic.value}\n\n${body}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.textContent='copied',()=>{f.msg.select();b.textContent='press Ctrl+C to copy'})}}}
+const a=document.createElement('a');a.href=`mailto:${e}?subject=${encodeURIComponent('BenStack: '+f.topic.value)}&body=${encodeURIComponent(body)}`;a.target='_blank';a.rel='noopener';a.click();
+const s=$('cstat');s.innerHTML='If no email app opened, <button type="button">copy your message</button>';const b=s.querySelector('button');b.onclick=()=>{const t=`Subject: BenStack: ${f.topic.value}\n\n${body}`;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.textContent='copied',()=>{f.msg.select();b.textContent='press Ctrl+C to copy'})}}}
 
 /* accounts and progress sync */
 const SYNC=['done','saved','g','pc','pn','en','ed','hist'],MAPS=['done','saved'];
@@ -941,7 +941,7 @@ if(!user){location.hash='signin';return}
 if(paying)return;paying=true;btn.disabled=true;const done=()=>{paying=false;btn.disabled=false};
 try{if(!window.Razorpay)await loadScript('https://checkout.razorpay.com/v1/checkout.js');
 const plan=picked,o=await api('/api/order',{plan,subject:plan==='single'?subPick:undefined});
-const box=new window.Razorpay({key:o.key,order_id:o.order_id,amount:o.amount,currency:'INR',name:'Sem II Vault',description:o.name,prefill:{name:who(),email:user.email||''},
+const box=new window.Razorpay({key:o.key,order_id:o.order_id,amount:o.amount,currency:'INR',name:'BenStack',description:o.name,prefill:{name:who(),email:user.email||''},
 handler:async res=>{try{await api('/api/verify',res);await loadPasses();tell('Payment received',passText())}catch(e){tell('Payment not confirmed yet',esc(e.message)+' If money left your account, do not pay again. Check your account page in a few minutes or contact us.')}done()},
 modal:{ondismiss:done}});
 box.open()}catch(e){tell('Could not start checkout',esc(e.message));done()}}
@@ -962,7 +962,7 @@ const box=user?`<h2>You are signed in</h2><p>${esc(who())}${user.email&&user.ema
 <div class="asoon"><b>A pass is tied to your account.</b> Sign in to choose a plan.</div>
 <div class="aalt"><button type="button" data-google>${G}Continue with Google</button></div>
 <p class="agree">${up?'Google creates your account the first time you continue.':'New here? The same button creates your account.'} By continuing you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>`;
-app.innerHTML=`<div class="auth"><div class="aleft"><a class="alogo" href="#home">Sem II Vault</a><div class="ahero"><small>Semester II Study Archive</small><h1>${up?'One vault<br>for every subject.':'Pick up right where<br>your revision left off.'}</h1><p>Sign in to bring your saved topics and progress to every device.</p><ol>${feats.map((f,i)=>`<li><small>0${i+1}</small><div><b>${f[0]}</b><p>${f[1]}</p></div></li>`).join('')}</ol></div><footer><span>© 2026 Sem II Vault</span><nav><a href="terms.html">Terms</a>·<a href="privacy.html">Privacy</a>·<a href="#refunds">Refund</a>·<a href="#contact">Contact</a></nav></footer></div>
+app.innerHTML=`<div class="auth"><div class="aleft"><a class="alogo" href="#home">BenStack</a><div class="ahero"><small>Semester II Study Archive</small><h1>${up?'One stack<br>for every subject.':'Pick up right where<br>your revision left off.'}</h1><p>Sign in to bring your saved topics and progress to every device.</p><ol>${feats.map((f,i)=>`<li><small>0${i+1}</small><div><b>${f[0]}</b><p>${f[1]}</p></div></li>`).join('')}</ol></div><footer><span>© 2026 BenStack</span><nav><a href="terms.html">Terms</a>·<a href="privacy.html">Privacy</a>·<a href="#refunds">Refund</a>·<a href="#contact">Contact</a></nav></footer></div>
 <div class="aright"><div class="atop"><a href="#home">← Back to home</a><span>${user?'':up?'Already a member? <a href="#signin">Sign in</a>':'New here? <a href="#signup">Create account</a>'}<button type="button" id="atheme" aria-label="Toggle light or dark theme">${$('theme').innerHTML}</button></span></div>
 <div class="abox">${box}</div></div></div>`;
 $('atheme').onclick=()=>$('theme').click();
@@ -1006,10 +1006,10 @@ else if(g)app.innerHTML=page(g[2],`<span class="tag">${g[1]}</span><ol>${g[3].ma
 else if(h==='pricing')app.innerHTML=pricingHTML()+faqHTML();
 else if(h==='subjects')app.innerHTML=`<section><h2>Subject hubs</h2>${cards()}</section>`;
 else if(h==='guides')app.innerHTML=`<section><h2>Study guides</h2>${guideCards()}</section>`;
-else if(h==='about')app.innerHTML=page('About','<p>Sem II Vault is an independent, student-run study site that keeps one semester\'s syllabus, resources and tools in one place.</p>');
+else if(h==='about')app.innerHTML=page('About','<p>BenStack is an independent, student-run study site that keeps one semester\'s syllabus, resources and tools in one place.</p>');
 else if(h==='contact')contact();
 else if(h==='signin'||h==='signup')auth(h==='signup');
-else if(h==='refunds')app.innerHTML=page('Refunds & Cancellation','<p>Passes are one-time payments with no auto-renewal, so there is nothing to cancel. Refund terms will be published here before real payments are switched on.</p>');
+else if(h==='refunds')app.innerHTML=page('Refunds & Cancellation','<ol><li>Passes are one-time payments and never renew automatically, so there is nothing to cancel.</li><li>You get a <b>full refund</b> if you are charged twice, or if you pay and your pass doesn\'t activate and we can\'t fix it within 48 hours.</li><li>You can ask for a full refund <b>within 3 days of buying</b> if the material isn\'t as described or doesn\'t open. This applies once per student.</li><li>Otherwise, including a change of mind, passes are not refunded.</li><li>To ask for a refund, email <a href="mailto:benstackcontact@gmail.com">benstackcontact@gmail.com</a> from your account\'s address with your payment ID. We reply within 3 working days.</li><li>Approved refunds go to your original payment method, usually within 5–7 working days. The pass ends when the refund is issued.</li></ol>');
 else if(h==='privacy'||h==='terms')location.replace(h+'.html');
 else{ui.play=!calm();app.innerHTML=home();demo();walk()}
 if(!shut&&(h==='library'||h.startsWith('lib-'))){app.insertAdjacentHTML('afterbegin',filesBox());showFiles(S.map(x=>x.id).filter(allowed))}
