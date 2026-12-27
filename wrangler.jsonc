@@ -11,3 +11,11 @@
   // Keeps the variables you add in the dashboard when the site redeploys.
   "keep_vars": true
 }
+{
+  // ...
+  "vars": {
+    "rzp_test_UH5NSDAxRzaRnP": "RAZORPAY_KEY_ID",
+    "SUPABASE_URL": "https://cltpnwdixbnsfylqmcev.supabase.co"
+  },
+  // ...
+}
