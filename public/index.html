@@ -15,6 +15,8 @@ a{color:inherit;text-decoration:none}h1,h2,h3{line-height:1.2;letter-spacing:-.0
 input,select,textarea,button{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:8px 12px;max-width:100%}
 button{cursor:pointer}:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.lib2 .promo,.lib2 .sidead,.lib2 .lhead [data-plan],#lfloat,.tside .pass{display:none!important}
+.files{border:1px solid var(--hair);border-radius:12px;padding:14px 16px;margin:0 0 16px}.files h3,.files h4{margin:0 0 8px}.files h4{margin-top:12px;font-size:13px}.files p{margin:0}.flist{display:flex;flex-wrap:wrap;gap:8px}.flist button{max-width:100%;overflow-wrap:anywhere;text-align:left}
 </style>
 </head>
 <body>
@@ -435,7 +437,7 @@ const FOLDER='<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke
 const index=()=>{const cr=S.reduce((a,s)=>a+s.cr,0),ltp=[0,1,2].map(n=>S.reduce((a,s)=>a+s.ltp[n],0)).join('-');
 return `<div class="ihead"><div><small>Live Course Index</small><h2>Organized by semester, subject, and exam cycle</h2></div><p>${S.length} subjects · ${cr} credits · ${ltp} L-T-P</p></div>
 <div class="itable"><div class="irow ihdr" aria-hidden="true"><span>Subject</span><span>Coverage</span><span>Credits</span><span>Open</span></div>${S.map((s,i)=>`<a class="irow" href="#${s.id}"><span class="isub"><span class="ino">${String(i+1).padStart(2,'0')}</span>${FOLDER}<span><b>${s.name}</b><em>${s.code}</em></span></span><span class="icov">${s.cat} · ${s.ltp.join('-')}<small>Semester II · 2026-27</small></span><span class="icr">${s.cr} credits<small>L-T-P ${s.ltp.join('-')}</small></span><span class="iopen" aria-hidden="true">↗</span></a>`).join('')}</div>`};
-const FAQ=[['How many devices can I use with one account?','There is no device limit today. Signing in with Google is optional and keeps your progress in step across devices. The planned passes allow up to 2 registered devices.'],['Can I download or print the PDFs?','No PDFs are uploaded yet. The notes and past paper folders are intentionally empty.'],['What happens if someone shares their login or screenshots pages?','Sign-in is optional today. Watermarking and single-session protection are planned features and are not active.'],['Which courses and exams are covered?','The six Semester II courses in the course table, 25 credits in total. Module outlines, labs and books are a typical outline, so compare them with your official course handout.'],['How do payments, renewals and cancellations work?','Passes are one-time payments processed by Razorpay. Nothing renews automatically. The study material on the site is free today.'],['Where is my progress saved?','In this browser. If you sign in, it is also saved to your account so it follows you to other devices.']];
+const FAQ=[['How many devices can I use with one account?','There is no device limit today. Signing in with Google is optional and keeps your progress in step across devices. The planned passes allow up to 2 registered devices.'],['Can I download or print the PDFs?','No PDFs are uploaded yet. The notes and past paper folders are intentionally empty.'],['What happens if someone shares their login or screenshots pages?','Sign-in is optional today. Watermarking and single-session protection are planned features and are not active.'],['Which courses and exams are covered?','The six Semester II courses in the course table, 25 credits in total. Module outlines, labs and books are a typical outline, so compare them with your official course handout.'],['How do payments, renewals and cancellations work?','Passes are one-time payments processed by Razorpay. Nothing renews automatically. A pass is needed to open the library, study tools and guides.'],['Where is my progress saved?','In this browser. If you sign in, it is also saved to your account so it follows you to other devices.']];
 const faqHTML=()=>`<section class="faq2"><div><h2>Frequently asked questions</h2><p>Everything you need to know about devices, access, planned passes and Semester II course coverage.</p></div><div>${FAQ.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('')}</div></section>`;
 const QS=[
 ['∫ sin(x) dx from 0 to π','[−cos x]₀^π = 2','EMAT102L warm-up'],
@@ -465,8 +467,8 @@ s:()=>`<div class="duo"><div class="win"><small class="mut">Sample question</sma
 s:()=>win('<span>OOP with Java</span><em class="mut">Example</em>',[['Java basics',.18,'Done'],['Classes and objects',.4,'Done'],['Inheritance and polymorphism',.62,'Saved']].map(x=>`<div class="res"><span>${x[0]}</span><span class="press" data-hl="${x[1]}-1">${x[2]}</span></div>`).join(''))},
 {n:'Tools',h:'Plan grades and attendance',d:'Work out your SGPA, see how many classes you can miss, and time your study sessions.',b:'Open tools',go:'#tools',
 s:()=>win('<span>Attendance tracker</span><em class="mut">Example</em>',wr(.1,'Classes held','This subject','40')+wr(.25,'Classes attended','So far','32')+wr(.45,'80.0% attendance','Target 75%','OK','.6-1')+wr(.65,'You can miss 2 more classes','Then you are at the line','Result'))},
-{n:'Access',h:'Free, with no sign-in',d:'Open it on your laptop or phone and start revising straight away.',b:'Explore vault',go:'#library',
-s:()=>win('<span>Sem II Vault</span><em class="mut">Open to all</em>',wr(.12,'No account needed','Sign in only to sync','✓')+wr(.3,'No payment','No plans or paywalls','✓')+wr(.48,'Any screen','Laptop or phone','✓'))}];
+{n:'Access',h:'Pick a plan and start',d:'Sign in with Google, choose a pass, then open the library, study tools and guides.',b:'See plans',go:'#pricing',
+s:()=>win('<span>Sem II Vault</span><em class="mut">With a pass</em>',wr(.12,'Sign in','With your Google account','✓')+wr(.3,'Choose a pass','One-time payment','✓')+wr(.48,'Any screen','Laptop or phone','✓'))}];
 const DUR=32000/CH.length,calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 function walk(){$('walk').innerHTML=`<div class="player" id="player"><div class="scene" id="scene" aria-hidden="true"></div><div class="cap" id="cap"></div><div class="deck"><div class="segs">${CH.map((c,i)=>`<button data-step="${i}" aria-label="${c.n}"><i><s></s></i><span>${c.n}</span></button>`).join('')}</div><div class="ctl"><button data-h="play" id="play"></button><button data-h="wprev" aria-label="Previous chapter">‹</button><button data-h="wnext" aria-label="Next chapter">›</button><span id="count"></span></div></div></div>`;chapter(ui.step,calm())}
 function chapter(i,full){ui.step=(i+CH.length)%CH.length;ui.p=full?1:0;const c=CH[ui.step];
@@ -583,7 +585,7 @@ const kitHTML=()=>`<section class="kit" id="kit">
 <p>Purpose-built utilities tuned to Bennett University rules — live exam countdown radar, 75% attendance margin math, and 10-point CGPA grading.</p>
 <div class="seg full">${['Countdown','75% Rule','CGPA Scale'].map((t,i)=>pill('cd',i,t,i===kit.cd)).join('')}</div>
 <div class="mini-card">${swap('cd',kit.cd,[bar('Calculus End Term','4d 12h left',75)+bar('Digital Design Mid Term','9d 06h · 4/6 topics done',66,'Example dates'),bar('32 of 40 classes','80% · can miss 2',80)+bar('28 of 40 classes','70% · attend next 8',70,'Example · 75% target'),'<div class="scale">'+Object.entries(GP).map(g=>`<span><b>${g[0]}</b>${g[1]}</span>`).join('')+'</div><small>Assumed 10-point scale. Confirm with your handbook.</small>'])}</div>
-<footer class="between"><span>CGPA, Countdown &amp; Attendance are all free</span><a href="#tools">Open tools</a></footer></article>
+<footer class="between"><span>CGPA, Countdown &amp; Attendance come with every pass</span><a href="#tools">Open tools</a></footer></article>
 </div></section>`;
 const mmss=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
 function paint(){
@@ -623,7 +625,7 @@ const rowsHTML=()=>ROWS.filter(r=>hw.f==='All'||r[2]===hw.f).map(r=>`<li>${DOC}<
 const devHTML=()=>['Laptop','Phone'].map((n,i)=>`<div class="dev ${hw.dev===i?'on':''}"><span aria-hidden="true"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"><path d="${i?'M7 3h10v18H7zM11 18h2':'M5 5h14v11H5zM2 19h20'}"/></svg>${hw.dev===i?'<i>✓</i>':''}</span><b>${n}</b><small>${hw.dev===i?'Active session':'Ended remotely'}</small></div>`).join('');
 const num=(n,tag)=>`<div class="hnum"><span>${n}.</span><em class="soon">${tag}</em></div>`;
 const howHTML=()=>`<section class="how">
-<div class="howhead"><div><h2>How it works</h2><p>Organized around Bennett University course structures, with interactive account protection that keeps subscription pricing affordable for individual students.</p></div><span class="hpill">Free right now · no payments</span></div>
+<div class="howhead"><div><h2>How it works</h2><p>Organized around Bennett University course structures, with interactive account protection that keeps subscription pricing affordable for individual students.</p></div><span class="hpill">One-time passes</span></div>
 <div class="hgrid">
 <article class="wide">${num('01','Sample files')}<h3>Navigate subjects like a local vault</h3><p>Expand University, Semester, Subject, PYQ, and Topic Wise folders in one collapsible sidebar. Narrow down Mid Term papers or syllabi without leaving the page.</p>
 <div class="hbox push"><div class="hbar"><b>▱ B.Tech / Semester 1</b><span class="seg">${['All','PYQ','Syllabus','Topic wise'].map(f=>`<button type="button" data-hf="${f}" aria-pressed="${hw.f===f}">${f}</button>`).join('')}</span></div><ul id="hrows">${rowsHTML()}</ul></div></article>
@@ -692,9 +694,9 @@ const PLANS=[
 {id:'semester',name:'Semester Pass',price:'₹799',per:'/ 6 months',sum:'Zero-ads 6-month pass from first lecture through end-semester exams — instant PDF opens, all PYQs, and Exam Countdown tools.',cta:'Choose Semester',list:['Zero ads &amp; instant PDF loading across all docs','Everything in Monthly Pass — Save 33%','All newly uploaded PYQs and solved papers','Full Exam Countdown, Matrix &amp; Truth Table tools','Spotify Dynamic Island + up to 2 devices']},
 {id:'yearly',name:'Yearly Pass',price:'₹1,299',per:'/ year',sum:'Two full semesters completely ad-free across every B.Tech course folder, PYQ bank, and Exam Toolkit.',cta:'Choose Yearly',list:['Uninterrupted ad-free study for 12 months','Save 45% over monthly billing','Odd and Even semester PYQ &amp; syllabus coverage','All Pro tools + up to 2 registered devices','Instant Razorpay payment receipts']},
 {id:'single',name:'Single Subject Pass',price:'₹299',per:'one-time · 180 days',sum:'One-time ad-free pass for 1 chosen subject (e.g., Calculus) valid for 180 days with instant PDF opens and no recurring billing.',cta:'Choose Single Subject',list:['100% Ad-free reading in your selected subject','All PYQs, books, syllabus &amp; topic banks','180-day validity with no auto-renewal','Up to 2 registered devices']}];
-const SUMS={monthly:'Would unlock every published semester, subject, PYQ and study sheet for 30 days.',semester:'Would unlock every published semester, subject, PYQ and study sheet for 6 months.',yearly:'Would unlock every published semester, subject, PYQ and study sheet for 12 months.',single:'Would unlock one chosen subject for 180 days.'};
-let picked='monthly',subPick='java',passes=[],paying=false,pay={ready:false,mode:null};
-const noteText=()=>pay.mode==='test'?'<b>Test mode.</b> No real money is taken. Passes do not unlock anything yet, and no PYQs are uploaded.':pay.ready?'<b>Check before you buy.</b> Past papers are not uploaded yet.':'<b>Planned pricing, not on sale yet.</b> Everything on this site is free today, and no PYQs are uploaded.';
+const SUMS={monthly:'Opens the library, study tools and guides for 30 days.',semester:'Opens the library, study tools and guides for 6 months.',yearly:'Opens the library, study tools and guides for 12 months.',single:'Opens one chosen subject in the library, plus the study tools and guides, for 180 days.'};
+let picked='monthly',subPick='java',passKnown=false,passErr=false,gateKey='',passes=[],paying=false,pay={ready:false,mode:null};
+const noteText=()=>pay.mode==='test'?'<b>Test mode.</b> No real money is taken. No PYQs are uploaded yet.':pay.ready?'<b>Check before you buy.</b> Past papers are not uploaded yet.':'<b>Check before you buy.</b> Past papers are not uploaded yet.';
 const payText=()=>pay.ready?'Payments are processed by Razorpay. One-time payment, no auto-renewal.':'Payments are not connected here, so nothing can be charged.';
 const subSelect=()=>picked==='single'?`<p><label for="psub">Subject</label> <select id="psub">${S.map(x=>`<option value="${x.id}"${x.id===subPick?' selected':''}>${x.name}</option>`).join('')}</select></p>`:'';
 const planCards=()=>PLANS.map(p=>{const on=p.id===picked;return `<article class="${on?'top':''}"><div class="pname"><h3>${p.name}</h3>${p.badge?`<small>${p.badge}</small>`:''}</div><div class="price"><b>${p.price}</b><span>${p.per}</span></div><p>${p.sum}</p><ul>${p.list.map(x=>`<li><i aria-hidden="true">✓</i><span>${x}</span></li>`).join('')}</ul><button type="button" data-pick="${p.id}" aria-pressed="${on}">${on?'Selected · '+p.name.replace(' Pass',''):p.cta}</button></article>`}).join('');
@@ -711,7 +713,31 @@ const pricingHTML=()=>`<section class="pricing" id="pricesec">
 app.addEventListener('click',e=>{const b=e.target.closest('[data-pick],[data-pay]');if(!b)return;if('pay' in b.dataset){buy(b);return}picked=b.dataset.pick;$('plans').innerHTML=planCards();$('sumL').innerHTML=sumLeft();$('sumR').innerHTML=sumRight();$('plans').querySelector(`[data-pick="${picked}"]`).focus({preventScroll:true})});
 app.addEventListener('submit',e=>{const f=e.target.closest('.code');if(!f)return;e.preventDefault();f.querySelector('output').textContent=f.querySelector('input').value.trim()?'Codes cannot be used yet because passes are not on sale.':'Enter a code first.'});
 document.body.insertAdjacentHTML('beforeend','<dialog id="plan" aria-labelledby="ptitle"><h3 id="ptitle"></h3><p id="pbody"></p><form method="dialog"><button>Close</button></form></dialog>');
-function choosePlan(id){const p=PLANS.find(x=>x.id===id);if(!p)return;$('plan').dataset.planId=id;$('ptitle').textContent=`${p.name} · ${p.price}`;$('pbody').textContent='This plan is not on sale yet, so nothing has been charged. Everything on the site is currently free to use.';$('plan').showModal()}
+/* plan lock: library, study tools and guides need an active pass */
+const active=()=>passes.filter(p=>Date.parse(p.expires_at)>Date.now());
+const allowed=sid=>active().some(p=>p.plan!=='single'||p.subject===sid);
+const gateOf=h=>{const s=S.find(x=>x.id===h),tool=h==='tools'||T.some(x=>x[0]===h),guide=h==='guides'||G.some(x=>'guide-'+x[0]===h),libr=h==='library'||h.startsWith('lib-');
+if(!(s||tool||guide||libr||h==='subjects'))return null;const sid=s?s.id:h.startsWith('lib-')?h.slice(4).split('-')[0]:null;
+return{what:tool?'the study tools':guide?'the study guides':s?s.name:'the Library',sid:sid==='root'?null:sid}};
+const locked=g=>!active().length||!!(g.sid&&!allowed(g.sid));
+function lockHTML(g){if(!passKnown&&!PREVIEW)return page('Checking your pass…','<p class="mut">This takes a moment.</p>');
+const why=passErr?'Your pass could not be checked. Refresh the page to try again.':active().length?'Your Single Subject Pass covers a different subject.':'Choose a plan to open '+g.what+'.';
+return page('Choose a plan',`<p>${esc(why)}</p><p class="row"><a class="btn" href="#pricing">Choose a plan</a>${user?'':' <a class="btn" href="#signin">Sign in</a>'}</p>`)}
+function settle(){passKnown=true;const h=location.hash.slice(1)||'home',k=JSON.stringify([active(),passErr,!!user]);if(k===gateKey)return;gateKey=k;if(gateOf(h)){const y=scrollY;route();scrollTo(0,y)}}
+
+/* uploaded study files: private storage, opened with a link that expires */
+const filesBox=()=>'<section class="files" id="files"><h3>Study files</h3><p class="mut">Loading…</p></section>';
+async function showFiles(ids){const box=$('files');if(!box||!sb||!user)return;
+const res=await Promise.all(ids.map(id=>sb.storage.from('materials').list(id,{limit:200,sortBy:{column:'name',order:'asc'}})));if(!box.isConnected)return;
+if(res.some(r=>r.error)){box.innerHTML='<h3>Study files</h3><p class="mut">Files could not load. Refresh to try again.</p>';return}
+const groups=res.map((r,i)=>[ids[i],(r.data||[]).filter(f=>f.id&&!f.name.startsWith('.'))]).filter(x=>x[1].length);
+box.innerHTML='<h3>Study files</h3>'+(groups.map(([id,list])=>`<h4>${S.find(x=>x.id===id).name}</h4><div class="flist">${list.map(f=>`<button type="button" data-file="${esc(id+'/'+f.name)}">${esc(f.name)} ↗</button>`).join('')}</div>`).join('')||'<p class="mut">No files uploaded yet.</p>')}
+app.addEventListener('click',async e=>{const b=e.target.closest('[data-file]');if(!b||!sb)return;const w=window.open('','_blank');if(w)w.opener=null;
+const r=await sb.storage.from('materials').createSignedUrl(b.dataset.file,3600);
+if(r.error){if(w)w.close();return tell('Could not open the file','Check that your pass is still active, then try again.')}
+if(w)w.location=r.data.signedUrl;else location.href=r.data.signedUrl});
+
+function choosePlan(id){const p=PLANS.find(x=>x.id===id);if(!p)return;$('plan').dataset.planId=id;$('ptitle').textContent=`${p.name} · ${p.price}`;$('pbody').textContent='Pick this plan on the Pricing page to check out.';$('plan').showModal()}
 app.addEventListener('click',e=>{const b=e.target.closest('[data-plan]');if(b)choosePlan(b.dataset.plan)});
 
 const lib={sel:'root',open:new Set(['root']),f:'All',q:'',split:false,file:'java/syl/0',list:false,side:true,note:0,noteOff:false,float:true};
@@ -724,14 +750,14 @@ function libSet(){const q=lib.q.trim().toLowerCase(),f=lib.f;if(!q&&f==='All')re
 const hit=n=>(!q||(n.name+' '+(n.s?n.s.code+' '+n.s.name:'')+' '+(n.text||'')).toLowerCase().includes(q))&&(f==='All'||(f==='Saved'&&store.saved[tkey(n)])||(f==='Done'&&store.done[tkey(n)])||(f==='Unlocked'&&n.file)||(f==='Topic wise'&&n.topic)||(f==='Syllabus'&&n.id.split('/')[1]==='syl')||((f==='End Term'||f==='Mid Term')&&n.name===f));
 const set=new Set();Object.values(NODES).filter(hit).forEach(n=>path(n.id).forEach(a=>set.add(a.id)));return set}
 function libTree(){const v=libSet();if(v&&!v.size)return '<p class="xnone">Nothing matches yet.</p>';
-const row=(id,d)=>{const n=NODES[id];if(v&&!v.has(id))return '';const open=!n.file&&(v?true:lib.open.has(id)),cur=(lib.split&&n.file?lib.file:lib.sel)===id;
+const row=(id,d)=>{const n=NODES[id];if(v&&!v.has(id))return '';if(n.s&&!allowed(n.s.id))return '';const open=!n.file&&(v?true:lib.open.has(id)),cur=(lib.split&&n.file?lib.file:lib.sel)===id;
 return `<div class="lrow ${cur?'on':''}" style="--d:${d}">${n.file?'<i></i>':`<button type="button" class="lchev" data-ltog="${id}" aria-expanded="${open}" aria-label="${open?'Collapse':'Expand'} ${esc(n.name)}">${open?'▾':'▸'}</button>`}<button type="button" class="lname" data-lsel="${id}" aria-current="${cur}">${nodeIcon(n)}<span>${esc(n.name)}</span>${n.file?'':`<em>${files(id)}</em>`}</button></div>`+(open?n.kids.map(k=>row(k,d+1)).join(''):'')};
 return row('root',0)}
 const promo=()=>`<aside class="promo"><div><small>ADVERTISEMENT · FREE TIER</small><b>✦ Remove all library ads &amp; unlock solved PYQs</b><p>Planned pass: zero ads, instant PDF opening, Exam Countdown and solved PYQs, with BENNETT20 savings. Not on sale yet.</p></div><div class="pact"><button type="button" class="link" data-plan="monthly">REMOVE ADS</button><button type="button" data-plan="monthly">Go Ad-Free · ₹199 →</button></div></aside>`;
 function fileView(id){const n=NODES[id],k=tkey(n);
 return `<div class="reader"><small class="kicker">${esc(n.s.code)} · ${esc(n.type)}</small><h3>${esc(n.name)}</h3>${n.topic?`<ul>${n.text.split('; ').map(t=>`<li>${esc(t)}</li>`).join('')}</ul><p class="mut">Typical outline, not the official handout.</p><div class="row"><button type="button" class="chip ${store.saved[k]?'on':''}" data-lmark="saved">${store.saved[k]?'Saved':'Save'}</button><button type="button" class="chip ${store.done[k]?'on':''}" data-lmark="done">${store.done[k]?'Done':'Mark done'}</button></div>`:`<p class="mut">A free external resource that belongs to its author.</p><a class="btn" href="${n.url}" target="_blank" rel="noopener">Open resource ↗</a>`}</div>`}
-function libFolder(){const n=NODES[lib.sel],v=libSet(),kids=n.kids.filter(k=>!v||v.has(k));
-const cards=kids.map(id=>{const k=NODES[id];return `<button type="button" class="fcard" data-lsel="${id}">${nodeIcon(k)}<span><b>${esc(k.parent==='root'?k.s.name:k.name)}</b><small>${k.file?esc(k.type):k.parent==='root'?'Subject · '+k.s.code:'Folder'}</small></span><em>${k.file?'Free':files(id)+' files'}</em></button>`}).join('');
+function libFolder(){const n=NODES[lib.sel],v=libSet(),kids=n.kids.filter(k=>(!v||v.has(k))&&(!NODES[k].s||allowed(NODES[k].s.id)));
+const cards=kids.map(id=>{const k=NODES[id];return `<button type="button" class="fcard" data-lsel="${id}">${nodeIcon(k)}<span><b>${esc(k.parent==='root'?k.s.name:k.name)}</b><small>${k.file?esc(k.type):k.parent==='root'?'Subject · '+k.s.code:'Folder'}</small></span><em>${k.file?'Open':files(id)+' files'}</em></button>`}).join('');
 return `<nav aria-label="Path">${path(n.id).map(p=>`<button type="button" data-lsel="${p.id}">${esc(p.name)}</button>`).join('<i>/</i>')}</nav>
 <div class="ftitle"><div><h3>${nodeIcon(n)} ${esc(n.name)}</h3><small>Folder · ${files(n.id)} files</small><p>${n.id==='root'?'B.Tech All Study Resources':esc(n.s.name)}</p></div><button type="button" data-share>⤴ Share link</button></div>
 <h4>${n.id==='root'?'FOLDERS &amp; SUBJECTS':'CONTENTS'}</h4><div class="fgrid ${lib.list||lib.split?'one':''}">${cards||`<div class="empty">${n.kids.length?'Nothing matches this search or filter.':'Nothing has been uploaded here yet.'}</div>`}</div>${promo()}`}
@@ -746,12 +772,15 @@ $('lsplit').setAttribute('aria-pressed',lib.split);$('llist').setAttribute('aria
 $('lib').classList.toggle('noside',!lib.side);
 if(focus)document.querySelector(focus)?.focus({preventScroll:true})}
 const LNOTES=[['Semester II outlines are live inside Library'],['Question banks are planned · nothing to buy yet']];
-function libNote(){const t=$('lnote');t.hidden=lib.noteOff;t.innerHTML=`<span class="msg">${svg('M3 10v4h4l10 5V5L7 10zM7 14l1 6h3l-1-5M20 9v6')}${LNOTES[lib.note][0]}</span><button type="button" class="pillbtn" data-plan="monthly">Go Ad-Free →</button><span class="ctrls"><button type="button" data-lnote="-1" aria-label="Previous announcement">‹</button>${lib.note+1}/2<button type="button" data-lnote="1" aria-label="Next announcement">›</button><button type="button" data-lnote="x" aria-label="Dismiss">×</button></span>`;chip()}
+function libNote(){const t=$('lnote');t.hidden=lib.noteOff;t.innerHTML=`<span class="msg">${svg('M3 10v4h4l10 5V5L7 10zM7 14l1 6h3l-1-5M20 9v6')}${LNOTES[lib.note][0]}</span><button type="button" class="pillbtn" data-plan="monthly">View plans →</button><span class="ctrls"><button type="button" data-lnote="-1" aria-label="Previous announcement">‹</button>${lib.note+1}/2<button type="button" data-lnote="1" aria-label="Next announcement">›</button><button type="button" data-lnote="x" aria-label="Dismiss">×</button></span>`;chip()}
 function chip(){$('tchip').hidden=lib.noteOff||scrollY<110}
 $('lnote').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.plan)return choosePlan(b.dataset.plan);if(b.dataset.lnote==='x')lib.noteOff=true;else lib.note=1-lib.note;libNote()};
 addEventListener('scroll',chip,{passive:true});libNote();$('tchip').onclick=()=>scrollTo({top:0,behavior:'smooth'});
 $('cta').onclick=()=>{location.hash='signin'};
-function library(){app.innerHTML=`<div class="lib2">
+function library(){const mine=S.map(x=>x.id).filter(allowed);
+if(NODES[lib.sel].s&&!allowed(NODES[lib.sel].s.id))lib.sel='root';
+if(mine.length&&!allowed(NODES[lib.file].s.id))lib.file=mine[0]+'/syl/0';
+app.innerHTML=`<div class="lib2">
 <div class="lhead"><h2>Resource Library</h2><small>BENNETT UNIVERSITY STUDY VAULT</small><span class="row"><button type="button" data-search>⌕ Quick search <kbd>⌘K</kbd></button><button type="button" class="solid" data-plan="monthly">✦ Go Ad-Free</button><button type="button" data-signin>Sign in to unlock</button></span></div>
 ${promo()}
 <div class="work" id="lib"><aside class="side"><label class="xsearch">⌕<input id="lq" placeholder="Search vault..." aria-label="Search vault" autocomplete="off" value="${esc(lib.q)}"></label>
@@ -789,8 +818,8 @@ const fmt=v=>String(+v.toPrecision(12));
 function workspace(id){
 const link=t=>`<a href="#${t}" class="${t===id?'on':''}" ${t===id?'aria-current="page"':''}>${svg(TICON[t])}<span>${TNAME[t]}</span>${PAID.includes(t)?`<em title="Paid tier planned">${svg('M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z')}</em>`:''}</a>`;
 app.innerHTML=`<div class="tools2">
-<div class="thead"><h2>Study Tools</h2><p>${TNAME[id]} — ${TINFO[id]}</p><span class="row"><small class="tpill">${FREE.length} Free · ${PAID.length} Vault Pass</small><button type="button" class="solid" data-plan="monthly">Unlock Pro →</button><button type="button" id="tshare" class="ic">${svg('M18 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 16a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4')}Share</button></span></div>
-<div class="tgrid ${id==='calc'?'':'other'}"><aside class="tside"><nav aria-label="Study tools"><small>Free Tools</small>${FREE.map(link).join('')}<small class="paid">Vault Pass Tools <b>Paid</b></small>${PAID.map(link).join('')}</nav>
+<div class="thead"><h2>Study Tools</h2><p>${TNAME[id]} — ${TINFO[id]}</p><span class="row"><small class="tpill">${FREE.length+PAID.length} tools</small><button type="button" class="solid" data-plan="monthly">Unlock Pro →</button><button type="button" id="tshare" class="ic">${svg('M18 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM6 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM18 16a3 3 0 1 0 0 6 3 3 0 0 0 0-6zM8.6 13.5l6.8 4M15.4 6.5l-6.8 4')}Share</button></span></div>
+<div class="tgrid ${id==='calc'?'':'other'}"><aside class="tside"><nav aria-label="Study tools"><small>Everyday Tools</small>${FREE.map(link).join('')}<small class="paid">Exam Tools</small>${PAID.map(link).join('')}</nav>
 <div class="pass"><b>Included with any pass</b><p>Attendance, Focus Pomodoro, Exam Countdown, Grade Planner, Matrix Solver and Truth Tables. All are free to use until passes go on sale.</p><button type="button" class="solid" id="tpass">View Passes →</button></div></aside>
 <div class="tmain" id="tool"></div>${id==='calc'?'<aside class="tape" id="tape"></aside>':''}</div></div>`;
 $('tshare').onclick=()=>share(id);
@@ -871,31 +900,31 @@ catch(e){setSync('Could not sync just now. Your progress is still saved in this 
 function cloudLater(){if(!user)return;clearTimeout(syncTimer);syncTimer=setTimeout(cloudSync,900)}
 const who=()=>{const m=(user&&user.user_metadata)||{};return m.full_name||m.name||(user&&user.email)||'Account'};
 function paintAccount(){document.body.classList.toggle('signed',!!user);const b=$('cta');b.textContent=user?who().split(/[\s@]/)[0].slice(0,14):'Sign in';b.title=user?'Your account':'';const pb=document.querySelector('[data-pay]');if(pb)pb.textContent=user?'Continue →':'Sign in to continue →'}
-function setUser(u){const before=user&&user.id;user=u||null;if((user&&user.id)===before)return paintAccount();
+function setUser(u){const before=user&&user.id;user=u||null;if((user&&user.id)===before){paintAccount();if(!user)settle();return}
 if(user&&store.uid&&store.uid!==user.id){wipeProgress();persist();redraw()}
-paintAccount();const h=location.hash.slice(1);if(h==='signin'||h==='signup')route();if(!user)passes=[];if(user){cloudSync();loadPasses()}}
+paintAccount();const h=location.hash.slice(1);if(h==='signin'||h==='signup')route();if(user){passKnown=false;passes=[];cloudSync();loadPasses()}else{passes=[];settle()}}
 function signIn(){
 if(PREVIEW)return tell('Sign-in works on the hosted site','This preview cannot open Google sign-in. Upload the site to your own address and try it there. Nothing was sent.');
-if(!sb)return tell(sbFail?'Sign-in could not load':'Still loading',sbFail?'Check your connection or content blocker, then reload the page. The rest of the site works without signing in.':'Sign-in is still loading. Try again in a moment.');
+if(!sb)return tell(sbFail?'Sign-in could not load':'Still loading',sbFail?'Check your connection or content blocker, then reload the page.':'Sign-in is still loading. Try again in a moment.');
 sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}).then(r=>{if(r.error)tell('Could not sign in',esc(r.error.message))})}
 async function signOut(){if(!sb||!user)return;clearTimeout(syncTimer);await cloudSync();
 if(!same(canon(snap(store)),canon(store.base||{}))&&!confirm('Your latest progress has not synced. Sign out and remove it from this browser?'))return;
 const r=await sb.auth.signOut({scope:'local'});if(r.error)return tell('Could not sign out',esc(r.error.message));
-wipeProgress();persist();user=null;passes=[];syncState='';paintAccount();redraw()}
+wipeProgress();persist();user=null;passes=[];settle();syncState='';paintAccount();redraw()}
 function initAuth(){
 const q=new URLSearchParams(location.search),err=q.get('error_description')||q.get('error'),back=q.has('code')||!!err;
 sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',detectSessionInUrl:true}});
 sb.auth.onAuthStateChange((ev,session)=>setTimeout(()=>{if(ev==='SIGNED_OUT'){try{store=JSON.parse(localStorage.getItem('sem2')||'{}')}catch(e){}store.done=store.done||{};store.saved=store.saved||{}}setUser(session&&session.user);if(ev==='SIGNED_OUT')redraw()},0));
 sb.auth.getSession().then(r=>{const u=r.data&&r.data.session&&r.data.session.user;
 if(back){history.replaceState(null,'',location.pathname+'#signin');setUser(u);route();if(!u)tell('Sign-in did not finish',esc(err||(r.error&&r.error.message)||'Please try again.'))}else setUser(u)})}
-if(!PREVIEW){const tag=document.createElement('script');tag.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';tag.onload=initAuth;tag.onerror=()=>{sbFail=true};document.head.appendChild(tag)}
+if(!PREVIEW){const tag=document.createElement('script');tag.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2';tag.onload=initAuth;tag.onerror=()=>{sbFail=true;passErr=true;settle()};document.head.appendChild(tag)}
 addEventListener('storage',e=>{if(e.key!=='sem2')return;try{store=JSON.parse(e.newValue||'{}')}catch(x){return}store.done=store.done||{};store.saved=store.saved||{};calc.hist=Array.isArray(store.hist)?store.hist:[];paint()});
-addEventListener('visibilitychange',()=>{if(!document.hidden&&user)cloudSync()});
+addEventListener('visibilitychange',()=>{if(!document.hidden&&user){cloudSync();loadPasses()}});
 
 /* passes and checkout */
 const planName=id=>(PLANS.find(p=>p.id===id)||{name:id}).name;
 const passText=()=>passes.length?passes.map(p=>`<b>${planName(p.plan)}</b>${p.subject?' · '+esc((S.find(x=>x.id===p.subject)||{name:p.subject}).name):''} · active until ${new Date(p.expires_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'})}`).join('<br>'):'No active pass.';
-async function loadPasses(){if(!sb||!user){passes=[];return}const uid=user.id,r=await sb.from('payments').select('plan,subject,expires_at').eq('status','paid').gt('expires_at',new Date().toISOString()).order('expires_at',{ascending:false});if(!user||user.id!==uid||r.error)return;passes=r.data||[];const el=$('passes');if(el)el.innerHTML=passText()}
+async function loadPasses(){if(!sb||!user){passes=[];return}const uid=user.id,r=await sb.from('payments').select('plan,subject,expires_at').eq('status','paid').gt('expires_at',new Date().toISOString()).order('expires_at',{ascending:false});if(!user||user.id!==uid)return;passErr=!!r.error;if(!r.error)passes=r.data||[];const el=$('passes');if(el)el.innerHTML=passText();settle()}
 const loadScript=src=>new Promise((ok,no)=>{const t=document.createElement('script');t.src=src;t.onload=ok;t.onerror=()=>{t.remove();no(new Error('Checkout could not load. Check your connection or content blocker.'))};document.head.appendChild(t)});
 async function api(path,body){const got=await sb.auth.getSession(),token=got.data&&got.data.session&&got.data.session.access_token;
 const r=await fetch(path,{method:'POST',headers:{'content-type':'application/json',authorization:'Bearer '+token},body:JSON.stringify(body)}),d=await r.json().catch(()=>({}));if(!r.ok)throw new Error(d.error||'The server did not respond.');return d}
@@ -907,7 +936,7 @@ if(r.unlocked)tell('Payment found',passText());
 else tell('No completed payment found',r.orders?'Razorpay was asked about your '+r.orders+' latest unfinished order(s). '+(r.seen.length?'Payment status there: '+esc(r.seen.join(', '))+'.':'It has no payment attempt on any of them.'):'You have no unfinished orders.')}
 catch(e){tell('Could not check',esc(e.message))}btn.disabled=false}
 async function buy(btn){
-if(PREVIEW||!pay.ready)return tell('Payments are not connected here','No money was taken. Everything here is free today.');
+if(PREVIEW||!pay.ready)return tell('Payments are not connected here','No money was taken.');
 if(!user){location.hash='signin';return}
 if(paying)return;paying=true;btn.disabled=true;const done=()=>{paying=false;btn.disabled=false};
 try{if(!window.Razorpay)await loadScript('https://checkout.razorpay.com/v1/checkout.js');
@@ -919,6 +948,8 @@ box.open()}catch(e){tell('Could not start checkout',esc(e.message));done()}}
 if(!PREVIEW)fetch('/api/status').then(r=>r.ok?r.json():null).then(d=>{if(!d)return;pay=d;if($('pnote')){$('pnote').innerHTML=noteText();$('paymsg').textContent=payText()}}).catch(()=>{});
 app.addEventListener('change',e=>{if(e.target.id==='psub')subPick=e.target.value});
 
+if(PREVIEW)passKnown=true;
+
 const KEY='M14 10a4 4 0 1 0-3 3.9L9 16H7v2H5v3H3v-3l6.1-6.1A4 4 0 0 0 14 10zM11 9h.01';
 function auth(up){
 const feats=[['Structured by semester and subject','Syllabus, resources and topic outlines organised inside one fast file tree.'],['Progress on every device','Ticked topics, saved items and your SGPA and countdown entries follow your account.'],['Single-student protection (planned)','Watermarked viewing with up to two registered devices.']];
@@ -928,7 +959,7 @@ const box=user?`<h2>You are signed in</h2><p>${esc(who())}${user.email&&user.ema
 <a class="ago" href="#library">Open the library →</a><div class="aalt"><button type="button" data-out>Sign out</button></div>
 <p class="agree">Signing out removes your progress from this browser. It stays in your account.</p>`
 :`<h2>${up?'Create your account':'Sign in'}</h2><p>${up?'One personal account per student.':'Sign in to keep your progress across devices.'}</p>
-<div class="asoon"><b>Signing in is optional.</b> The whole site works without it.</div>
+<div class="asoon"><b>A pass is tied to your account.</b> Sign in to choose a plan.</div>
 <div class="aalt"><button type="button" data-google>${G}Continue with Google</button></div>
 <p class="agree">${up?'Google creates your account the first time you continue.':'New here? The same button creates your account.'} By continuing you agree to the <a href="terms.html">Terms</a> and <a href="privacy.html">Privacy Policy</a>.</p>`;
 app.innerHTML=`<div class="auth"><div class="aleft"><a class="alogo" href="#home">Sem II Vault</a><div class="ahero"><small>Semester II Study Archive</small><h1>${up?'One vault<br>for every subject.':'Pick up right where<br>your revision left off.'}</h1><p>Sign in to bring your saved topics and progress to every device.</p><ol>${feats.map((f,i)=>`<li><small>0${i+1}</small><div><b>${f[0]}</b><p>${f[1]}</p></div></li>`).join('')}</ol></div><footer><span>© 2026 Sem II Vault</span><nav><a href="terms.html">Terms</a>·<a href="privacy.html">Privacy</a>·<a href="#refunds">Refund</a>·<a href="#contact">Contact</a></nav></footer></div>
@@ -965,7 +996,9 @@ const s=S.find(x=>x.id===h),g=G.find(x=>'guide-'+x[0]===h),t=T.find(x=>x[0]===h)
 $('nav').innerHTML=[['library','Library'],['guides','Guides'],['tools','Tools'],['pricing','Pricing'],['about','About'],['contact','Contact']].map(n=>`<a href="#${n[0]}" class="${h===n[0]||(n[0]==='library'&&h.startsWith('lib-'))||(n[0]==='tools'&&!!t)?'on':''}">${n[1]}</a>`).join('');
 document.body.classList.toggle('authpage',h==='signin'||h==='signup');
 app.classList.toggle('wide',h==='library'||h.startsWith('lib-')||h==='tools'||!!t);
-if(h==='library')library();
+const gate=gateOf(h),shut=!!gate&&locked(gate);
+if(shut){app.classList.remove('wide');app.innerHTML=lockHTML(gate)}
+else if(h==='library')library();
 else if(h.startsWith('lib-')&&NODES[h.slice(4).replace(/-/g,'/')]){lib.f='All';lib.q='';libShow(h.slice(4).replace(/-/g,'/'));library()}
 else if(s)app.innerHTML=hub(s);
 else if(t||h==='tools')workspace(h==='tools'?'calc':h);
@@ -979,6 +1012,8 @@ else if(h==='signin'||h==='signup')auth(h==='signup');
 else if(h==='refunds')app.innerHTML=page('Refunds & Cancellation','<p>Passes are one-time payments with no auto-renewal, so there is nothing to cancel. Refund terms will be published here before real payments are switched on.</p>');
 else if(h==='privacy'||h==='terms')location.replace(h+'.html');
 else{ui.play=!calm();app.innerHTML=home();demo();walk()}
+if(!shut&&(h==='library'||h.startsWith('lib-'))){app.insertAdjacentHTML('afterbegin',filesBox());showFiles(S.map(x=>x.id).filter(allowed))}
+else if(!shut&&s){app.insertAdjacentHTML('afterbegin',filesBox());showFiles([s.id])}
 paint();stamp();
 scrollTo(0,0);enter(h)}
 addEventListener('hashchange',route);
